@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lumina Cosméticos | Beleza Natural & Vegana</title>
+    <title>Lumina Cosméticos | Beleza Natural</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         :root {
@@ -17,9 +17,9 @@
             font-family: 'Segoe UI', sans-serif;
             line-height: 1.6;
             color: #333;
+            transition: background 0.4s;
         }
 
-        /* Header */
         header {
             background: linear-gradient(135deg, #e91e63, #f06292);
             color: white;
@@ -36,23 +36,10 @@
             justify-content: space-between;
             align-items: center;
         }
-        .logo {
-            font-size: 2.2rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-        }
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            margin: 0 18px;
-            font-weight: 500;
-            transition: 0.3s;
-        }
-        .nav-links a:hover { opacity: 0.8; }
+        .logo { font-size: 2.2rem; font-weight: 800; }
 
-        /* Hero */
         .hero {
-            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://source.unsplash.com/1600x900/?cosmetics,beauty') center/cover no-repeat;
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://source.unsplash.com/1600x900/?cosmetics,beauty') center/cover;
             height: 100vh;
             display: flex;
             align-items: center;
@@ -60,40 +47,22 @@
             color: white;
             margin-top: 76px;
         }
-        .hero-content {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 20px;
-        }
-        .hero p {
-            font-size: 1.5rem;
-            margin-bottom: 30px;
-        }
+        .hero h1 { font-size: 3.8rem; margin-bottom: 20px; }
+
         .btn {
-            background: white;
-            color: #e91e63;
             padding: 16px 45px;
-            border: none;
             border-radius: 50px;
-            font-size: 1.3rem;
             font-weight: bold;
             cursor: pointer;
             transition: 0.4s;
             margin: 10px;
         }
-        .btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(233, 30, 99, 0.3);
+        .btn-primary {
+            background: white;
+            color: #e91e63;
         }
+        .btn-primary:hover { transform: scale(1.08); }
 
-        /* Seções */
-        section {
-            padding: 90px 20px;
-        }
         .section-title {
             text-align: center;
             font-size: 2.8rem;
@@ -101,10 +70,6 @@
             color: var(--rosa);
         }
 
-        /* Produtos em Destaque */
-        .produtos {
-            background: var(--bege);
-        }
         .grid {
             max-width: 1300px;
             margin: 0 auto;
@@ -119,27 +84,9 @@
             box-shadow: 0 10px 25px rgba(0,0,0,0.1);
             transition: 0.4s;
         }
-        .card:hover {
-            transform: translateY(-15px);
-        }
-        .card img {
-            width: 100%;
-            height: 280px;
-            object-fit: cover;
-        }
-        .card-content {
-            padding: 25px;
-        }
-        .card h3 {
-            color: var(--rosa);
-            margin-bottom: 8px;
-        }
-        .preco {
-            font-size: 1.6rem;
-            font-weight: bold;
-            color: var(--rosa);
-            margin: 12px 0;
-        }
+        .card:hover { transform: translateY(-15px); }
+        .card img { width: 100%; height: 280px; object-fit: cover; }
+
         .add-cart {
             width: 100%;
             padding: 14px;
@@ -149,192 +96,152 @@
             border-radius: 50px;
             cursor: pointer;
             font-weight: bold;
-            font-size: 1.1rem;
         }
 
-        /* Benefícios */
-        .beneficios {
-            background: white;
+        /* Interatividade extra */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
         }
-        .beneficios-grid {
-            max-width: 1300px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            text-align: center;
-        }
-        .beneficio {
-            padding: 20px;
-        }
-        .beneficio i {
-            font-size: 3.5rem;
-            color: var(--rosa);
-            margin-bottom: 20px;
-        }
-
-        /* Depoimentos */
-        .depoimentos {
-            background: #f8f1f3;
-        }
-        .depoimento {
+        .modal-content {
             background: white;
             padding: 30px;
             border-radius: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-        }
-
-        footer {
-            background: #222;
-            color: white;
+            max-width: 400px;
             text-align: center;
-            padding: 60px 20px;
         }
 
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.8rem; }
-        }
+        footer { background: #222; color: white; text-align: center; padding: 60px 20px; }
     </style>
 </head>
 <body>
 
-    <!-- HEADER -->
     <header>
         <nav>
             <div class="logo">LUMINA</div>
-            <div class="nav-links">
-                <a href="#">Início</a>
-                <a href="#produtos">Produtos</a>
-                <a href="#beneficios">Por que nós?</a>
-                <a href="#">Blog</a>
-                <a href="#">Contato</a>
+            <div>
+                <button onclick="toggleDarkMode()" style="background:none; border:none; color:white; font-size:1.5rem; cursor:pointer;">
+                    <i class="fas fa-moon"></i>
+                </button>
             </div>
-            <i class="fas fa-shopping-bag" style="font-size:1.8rem; cursor:pointer;" onclick="verCarrinho()"></i>
         </nav>
     </header>
 
-    <!-- HERO -->
     <section class="hero">
-        <div class="hero-content">
+        <div style="max-width:900px; margin:0 auto; padding:0 20px;">
             <h1>Beleza que ilumina de dentro para fora</h1>
-            <p>Cosméticos 100% veganos • Ingredientes naturais • Resultados visíveis</p>
-            <button class="btn" onclick="document.getElementById('produtos').scrollIntoView({behavior: 'smooth'})">
-                Explorar Produtos
-            </button>
-            <button class="btn" style="background:transparent; color:white; border:2px solid white;" onclick="document.getElementById('beneficios').scrollIntoView({behavior: 'smooth'})">
-                Saiba Mais
+            <p style="font-size:1.5rem; margin:20px 0;">Cosméticos 100% veganos com ingredientes naturais</p>
+            <button class="btn btn-primary" onclick="document.getElementById('produtos').scrollIntoView({behavior: 'smooth'})">
+                Ver Produtos
             </button>
         </div>
     </section>
 
-    <!-- PRODUTOS EM DESTAQUE -->
-    <section class="produtos" id="produtos">
-        <h2 class="section-title">Produtos em Destaque</h2>
+    <!-- Produtos -->
+    <section id="produtos" style="padding:90px 20px; background:#f5e8e0;">
+        <h2 class="section-title">Nossos Destaques</h2>
         <div class="grid">
             <div class="card">
                 <img src="https://source.unsplash.com/400x300/?skincare" alt="Crema">
-                <div class="card-content">
+                <div style="padding:25px;">
                     <h3>Crema Facial Noturna</h3>
                     <p>Ácido Hialurônico + Vitamina E</p>
-                    <div class="preco">R$ 89,90</div>
-                    <button class="add-cart" onclick="adicionarAoCarrinho('Crema Facial Noturna', 89.90)">Adicionar ao Carrinho</button>
+                    <div style="font-size:1.6rem; font-weight:bold; color:var(--rosa); margin:12px 0;">R$ 89,90</div>
+                    <button class="add-cart" onclick="adicionarAoCarrinho(this, 'Crema Facial Noturna', 89.90)">Adicionar ao Carrinho</button>
                 </div>
             </div>
 
             <div class="card">
                 <img src="https://source.unsplash.com/400x300/?serum" alt="Serum">
-                <div class="card-content">
+                <div style="padding:25px;">
                     <h3>Sérum Glow Vitamina C</h3>
                     <p>Ilumina e uniformiza o tom</p>
-                    <div class="preco">R$ 119,90</div>
-                    <button class="add-cart" onclick="adicionarAoCarrinho('Sérum Glow Vitamina C', 119.90)">Adicionar ao Carrinho</button>
+                    <div style="font-size:1.6rem; font-weight:bold; color:var(--rosa); margin:12px 0;">R$ 119,90</div>
+                    <button class="add-cart" onclick="adicionarAoCarrinho(this, 'Sérum Glow Vitamina C', 119.90)">Adicionar ao Carrinho</button>
                 </div>
             </div>
 
             <div class="card">
                 <img src="https://source.unsplash.com/400x300/?lipstick" alt="Batom">
-                <div class="card-content">
-                    <h3>Kit 4 Batons Matte Veganos</h3>
-                    <p>Longa duração • Cores intensas</p>
-                    <div class="preco">R$ 149,90</div>
-                    <button class="add-cart" onclick="adicionarAoCarrinho('Kit 4 Batons Matte', 149.90)">Adicionar ao Carrinho</button>
+                <div style="padding:25px;">
+                    <h3>Kit 4 Batons Matte</h3>
+                    <p>Longa duração • Vegano</p>
+                    <div style="font-size:1.6rem; font-weight:bold; color:var(--rosa); margin:12px 0;">R$ 149,90</div>
+                    <button class="add-cart" onclick="adicionarAoCarrinho(this, 'Kit 4 Batons Matte', 149.90)">Adicionar ao Carrinho</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- BENEFÍCIOS -->
-    <section class="beneficios" id="beneficios">
-        <h2 class="section-title">Por que escolher a Lumina?</h2>
-        <div class="beneficios-grid">
-            <div class="beneficio">
-                <i class="fas fa-leaf"></i>
-                <h3>100% Vegano</h3>
-                <p>Sem ingredientes de origem animal</p>
-            </div>
-            <div class="beneficio">
-                <i class="fas fa-flask"></i>
-                <h3>Fórmulas Naturais</h3>
-                <p>Com ativos de alta performance</p>
-            </div>
-            <div class="beneficio">
-                <i class="fas fa-heart"></i>
-                <h3>Cruelty-Free</h3>
-                <p>Nunca testado em animais</p>
-            </div>
-            <div class="beneficio">
-                <i class="fas fa-shield-alt"></i>
-                <h3>Segurança</h3>
-                <p>Dermatologicamente testado</p>
-            </div>
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2>Produto adicionado! 💖</h2>
+            <p id="modal-text"></p>
+            <button class="btn btn-primary" onclick="fecharModal()" style="margin-top:20px;">Continuar Comprando</button>
         </div>
-    </section>
-
-    <!-- DEPOIMENTOS -->
-    <section class="depoimentos">
-        <h2 class="section-title">O que nossas clientes dizem</h2>
-        <div class="grid" style="max-width:1100px; margin:0 auto;">
-            <div class="depoimento">
-                <p>"Minha pele nunca esteve tão hidratada e luminosa! O sérum é maravilhoso."</p>
-                <strong>— Ana Clara, São Paulo</strong>
-            </div>
-            <div class="depoimento">
-                <p>"Os batons são incríveis! Cor intensa e não ressecam os lábios."</p>
-                <strong>— Julia Mendes, Rio de Janeiro</strong>
-            </div>
-        </div>
-    </section>
+    </div>
 
     <footer>
-        <p><strong>Lumina Cosméticos © 2026</strong></p>
-        <p>Beleza natural • Vegano • Cruelty-free</p>
-        <p style="margin-top:15px;">
-            <i class="fab fa-instagram"></i>  @lumina.cosmeticos
-        </p>
+        <p><strong>Lumina Cosméticos © 2026</strong> • Vegano • Cruelty-Free</p>
     </footer>
 
     <script>
+        // Carrinho
         let carrinho = [];
 
-        function adicionarAoCarrinho(nome, preco) {
+        function adicionarAoCarrinho(botao, nome, preco) {
             carrinho.push({nome, preco});
-            alert(`${nome} adicionado ao carrinho! 💖`);
+            
+            // Feedback visual no botão
+            const textoOriginal = botao.textContent;
+            botao.textContent = "✓ Adicionado!";
+            botao.style.background = "#4caf50";
+            
+            setTimeout(() => {
+                botao.textContent = textoOriginal;
+                botao.style.background = "";
+            }, 1500);
+
+            // Mostrar modal
+            document.getElementById('modal-text').textContent = `${nome} foi adicionado ao carrinho!`;
+            document.getElementById('modal').style.display = 'flex';
         }
 
-        function verCarrinho() {
-            if (carrinho.length === 0) {
-                alert("Seu carrinho está vazio!");
+        function fecharModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // Dark Mode
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                document.documentElement.style.setProperty('--rosa', '#ff4081');
+                alert("🌙 Modo Escuro ativado!");
             } else {
-                let mensagem = "🛍️ Seu Carrinho:\n\n";
-                let total = 0;
-                carrinho.forEach(item => {
-                    mensagem += `${item.nome} - R$ ${item.preco.toFixed(2)}\n`;
-                    total += item.preco;
-                });
-                mensagem += `\nTotal: R$ ${total.toFixed(2)}`;
-                alert(mensagem);
+                document.documentElement.style.setProperty('--rosa', '#e91e63');
+                alert("☀️ Modo Claro ativado!");
             }
         }
+
+        // Tecla ESC fecha modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") {
+                fecharModal();
+            }
+        });
+
+        // Mensagem de boas-vindas
+        window.onload = () => {
+            console.log("%cBem-vinda à Lumina Cosméticos! ✨", "color:#e91e63; font-size:16px; font-weight:bold;");
+        };
     </script>
 </body>
 </html>
